@@ -16,15 +16,33 @@ weatherForm.addEventListener("submit", async function (event) {
     return;
   }
 
-  try {
-    weatherResult.textContent = "Searching city...";
+  
+
+try {
+    weatherResult.textContent = "Loading weather...";
 
     const location = await getCityCoordinates(city);
 
-    weatherResult.textContent = `Found: ${location.name} (${location.latitude}, ${location.longitude})`;
-  } catch (error) {
+    const weather = await getWeather(
+        location.latitude,
+        location.longitude
+    );
+
+    const condition = getWeatherCondition(
+        weather.weather_code
+    );
+
+    weatherResult.textContent =
+        `${location.name}: ${weather.temperature_2m}°C, ` +
+        `${condition}, ` +
+        `Humidity: ${weather.relative_humidity_2m}%, ` +
+        `Wind: ${weather.wind_speed_10m} km/h`;
+
+} catch (error) {
     weatherResult.textContent = error.message;
-  }
+}
+
+
 });
 
 async function getCityCoordinates(city) {
@@ -44,4 +62,59 @@ async function getCityCoordinates(city) {
     latitude: location.latitude,
     longitude: location.longitude,
   };
+}
+
+async function getWeather(latitude, longitude) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m`;
+
+    const response = await fetch(url);
+    const data = await response.json();
+
+    return data.current;
+}
+
+function getWeatherCondition(code) {
+    switch (code) {
+        case 0:
+            return "Clear Sky";
+
+        case 1:
+            return "Mainly Clear";
+
+        case 2:
+            return "Partly Cloudy";
+
+        case 3:
+            return "Overcast";
+
+        case 45:
+        case 48:
+            return "Fog";
+
+        case 51:
+        case 53:
+        case 55:
+            return "Drizzle";
+
+        case 61:
+        case 63:
+        case 65:
+            return "Rain";
+
+        case 71:
+        case 73:
+        case 75:
+            return "Snow";
+
+        case 80:
+        case 81:
+        case 82:
+            return "Rain Showers";
+
+        case 95:
+            return "Thunderstorm";
+
+        default:
+            return "Unknown Weather";
+    }
 }
