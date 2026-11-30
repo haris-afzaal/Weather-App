@@ -2,48 +2,57 @@ const weatherForm = document.getElementById("weatherForm");
 const cityInput = document.getElementById("cityInput");
 const weatherResult = document.getElementById("weatherResult");
 
+const cityName = document.getElementById("cityName");
+const temperature = document.getElementById("temperature");
+const weatherCondition = document.getElementById("weatherCondition");
+const weatherIcon = document.getElementById("weatherIcon");
+const humidityValue = document.getElementById("humidityValue");
+const windValue = document.getElementById("windValue");
+
+
+
 console.log(weatherForm);
 console.log(cityInput);
 console.log(weatherResult);
 
+
 weatherForm.addEventListener("submit", async function (event) {
-  event.preventDefault();
+    event.preventDefault();
 
-  const city = cityInput.value.trim();
+    const city = cityInput.value.trim();
 
-  if (city === "") {
-    weatherResult.textContent = "Please enter a city name.";
-    return;
-  }
+    if (city === "") {
+        weatherCondition.textContent = "Please enter a city name.";
+        return;
+    }
 
-  
+    try {
+        weatherCondition.textContent = "Loading weather...";
 
-try {
-    weatherResult.textContent = "Loading weather...";
+        const location = await getCityCoordinates(city);
 
-    const location = await getCityCoordinates(city);
+        const weather = await getWeather(
+            location.latitude,
+            location.longitude
+        );
 
-    const weather = await getWeather(
-        location.latitude,
-        location.longitude
-    );
+        const condition = getWeatherCondition(
+            weather.weather_code
+        );
 
-    const condition = getWeatherCondition(
-        weather.weather_code
-    );
+        cityName.textContent = location.name;
+        temperature.textContent = `${weather.temperature_2m}°C`;
+        weatherCondition.textContent = condition;
+        humidityValue.textContent = `${weather.relative_humidity_2m}%`;
+        windValue.textContent = `${weather.wind_speed_10m} km/h`;
 
-    weatherResult.textContent =
-        `${location.name}: ${weather.temperature_2m}°C, ` +
-        `${condition}, ` +
-        `Humidity: ${weather.relative_humidity_2m}%, ` +
-        `Wind: ${weather.wind_speed_10m} km/h`;
-
-} catch (error) {
-    weatherResult.textContent = error.message;
-}
-
-
+    } catch (error) {
+        weatherCondition.textContent = error.message;
+    }
 });
+
+
+
 
 async function getCityCoordinates(city) {
   const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;

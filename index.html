@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Weather App</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -15,18 +18,67 @@
     </header>
 
     <main>
+
         <form id="weatherForm">
+
             <input type="text" id="cityInput" placeholder="Enter city name">
 
-            <button type="submit">Get Weather</button>
+            <button type="submit">
+                Get Weather
+            </button>
+
         </form>
 
         <section id="weatherResult">
-            <p>Weather information will appear here.</p>
+
+            <div class="weather-card">
+
+                <div class="weather-main">
+
+                    <h2 id="cityName" class="city-name">
+                        Lahore
+                    </h2>
+
+                    <p id="temperature" class="temperature">
+                        28°C
+                    </p>
+
+                    <p id="weatherCondition" class="weather-condition">
+                        Clear Sky
+                    </p>
+
+                </div>
+
+                <div class="weather-details">
+
+                    <div class="weather-icon">
+                        <span id="weatherIcon">☀️</span>
+                    </div>
+
+                    <div class="weather-info">
+
+                        <p class="humidity">
+                            Humidity:
+                            <span id="humidityValue">60%</span>
+                        </p>
+
+                        <p class="wind">
+                            Wind:
+                            <span id="windValue">12 km/h</span>
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </section>
+
     </main>
 
     <script src="script.js"></script>
+
 </body>
 
 </html>
