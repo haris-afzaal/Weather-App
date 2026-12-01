@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,7 +22,12 @@
 
         <form id="weatherForm">
 
-            <input type="text" id="cityInput" placeholder="Enter city name">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Enter city name"
+                autocomplete="off"
+            >
 
             <button type="submit">
                 Get Weather
@@ -36,35 +42,39 @@
                 <div class="weather-main">
 
                     <h2 id="cityName" class="city-name">
-                        Lahore
+                        City Name
                     </h2>
 
                     <p id="temperature" class="temperature">
-                        28°C
+                        --°C
                     </p>
 
                     <p id="weatherCondition" class="weather-condition">
-                        Clear Sky
+                        Search a city to see its weather
                     </p>
-
+<button type="button" id="unitToggle">
+    Switch to °F
+</button>
                 </div>
 
                 <div class="weather-details">
 
                     <div class="weather-icon">
-                        <span id="weatherIcon">☀️</span>
+                        <span id="weatherIcon">🌤️</span>
                     </div>
 
                     <div class="weather-info">
 
                         <p class="humidity">
-                            Humidity:
-                            <span id="humidityValue">60%</span>
+                            Humidity: <span id="humidityValue">--%</span>
                         </p>
 
                         <p class="wind">
-                            Wind:
-                            <span id="windValue">12 km/h</span>
+                            Wind: <span id="windValue">-- km/h</span>
+                        </p>
+
+                        <p class="feels-like">
+                            Feels Like: <span id="feelsLikeValue">--°C</span>
                         </p>
 
                     </div>
@@ -80,5 +90,4 @@
     <script src="script.js"></script>
 
 </body>
-
 </html>
