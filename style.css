@@ -180,7 +180,13 @@ main {
         #818cf8
     );
 }
-
+.weather-card.snowy {
+    background: linear-gradient(
+        135deg,
+        #f8fafc,
+        #bae6fd
+    );
+}
 
 /* City Name */
 
@@ -309,11 +315,29 @@ main {
     .weather-info p {
         font-size: 13px;
     }
-    .weather-card.snowy {
-    background: linear-gradient(135deg, #f8fafc, #bae6fd);
-}
+    
 }
 button:disabled {
     opacity: 0.6;
     cursor: not-allowed;
+}
+#unitToggle {
+    margin-top: 18px;
+    padding: 10px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #1e40af;
+    color: white;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+#unitToggle:hover {
+    background-color: #1e3a8a;
 }

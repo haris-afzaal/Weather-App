@@ -48,11 +48,7 @@ weatherForm.addEventListener("submit", async function (event) {
 
     const weather = await getWeather(location.latitude, location.longitude);
 
-    currentTemperature = weather.temperature_2m;
-    currentUnit = "C";
-
-    temperature.textContent = `${currentTemperature}°C`;
-    unitToggle.textContent = "Switch to °F";
+    
     const condition = getWeatherCondition(weather.weather_code);
     const icon = getWeatherIcon(weather.weather_code);
     const theme = getWeatherTheme(weather.weather_code);
@@ -222,9 +218,7 @@ function getWeatherTheme(code) {
 }
 
 unitToggle.addEventListener("click", function () {
-  console.log("Toggle button clicked!");
-  console.log("Current Temperature:", currentTemperature);
-  console.log("Current Unit:", currentUnit);
+  
 
   if (currentTemperature === null) return;
 
